@@ -1,0 +1,161 @@
+/* Admin panel */
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-tab {
+  border: none;
+  cursor: pointer;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #0a2540;
+  font-family: "Outfit", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(10, 37, 64, 0.08);
+}
+
+.admin-tab.active {
+  background-color: #0a2540;
+  color: #ffffff;
+}
+
+.admin-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(10, 37, 64, 0.08);
+}
+
+.admin-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0a2540;
+  margin-bottom: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.check-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 14px;
+}
+
+.check-field input {
+  width: 18px;
+  height: 18px;
+}
+
+.preview {
+  display: block;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: #b6dcea;
+  margin-top: 0.5rem;
+}
+
+.preview[hidden] {
+  display: none;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.form-buttons .btn {
+  border: none;
+  cursor: pointer;
+  background-color: #0a2540;
+  color: #ffffff;
+}
+
+.form-buttons .btn:hover {
+  background-color: #123a63;
+}
+
+.form-buttons .btn.btn-cancel {
+  background-color: #eceff4;
+  color: #333;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Outfit", sans-serif;
+  font-size: 14px;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 0.7rem 0.75rem;
+  background-color: #f5f5ff;
+  color: #0a2540;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid #eceff4;
+  vertical-align: middle;
+}
+
+.admin-table small {
+  color: #6a7a90;
+}
+
+.strike {
+  text-decoration: line-through;
+}
+
+.thumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  background-color: #b6dcea;
+}
+
+.row-actions {
+  white-space: nowrap;
+}
+
+.row-actions .btn-sm {
+  margin-right: 0.35rem;
+}
+
+.admin-panel[hidden],
+#adminBody[hidden] {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
