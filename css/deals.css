@@ -1,0 +1,29 @@
+/* Deals page: reuses product.css cards. Only the small banner is specific to this page. */
+
+.deal-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.75rem;
+  border-radius: 20px;
+  background-color: #0a2540;
+  color: #ffffff;
+  font-family: "Outfit", sans-serif;
+}
+
+.deal-banner h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.deal-banner h2 span {
+  color: #ffd166;
+}
+
+.deal-banner p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
