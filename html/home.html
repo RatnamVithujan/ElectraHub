@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -6,8 +7,6 @@
     <title>ElectraHub-Home</title>
     <link rel="icon" type="image/png" href="../images/ElectraHub.png" />
     <link rel="stylesheet" href="../css/home.css" />
-    <link rel="stylesheet" href="../css/product.css" />
-    <script src="../javaScript/common.js" defer></script>
     <script src="../javaScript/home.js" defer></script>
   </head>
 
@@ -29,10 +28,10 @@
       </div>
 
       <div class="header-actions">
-        <a href="cart.html" class="cart-icon" title="My cart">
+        <a href="#" class="cart-icon">
           <img src="../images/cart.png" alt="Cart" />
         </a>
-        <button type="button" onclick="window.location.href='login.html'" class="signin-btn">Sign In</button>
+        <button class="signin-btn">Sign In</button>
       </div>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
@@ -64,6 +63,7 @@
         </div>
       </div>
     </section>
+
     <!-- Browse Categories Section -->
     <div class="browse-categories">
       <h2>Browse Categories</h2>
@@ -73,13 +73,12 @@
     </div>
 
     <!-- Popular items Section -->
-    <div class="popular-items">
+     <div class="popular-items">
       <h2>Popular Items</h2>
       <p>Check out our most popular products.</p>
 
       <div class="product-grid" id="productGrid"></div>
     </div>
-
 
     <!-- Footer Section -->
     <footer class="footer">
