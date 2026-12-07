@@ -6,7 +6,10 @@
     <title>ElectraHub-Deals</title>
     <link rel="icon" type="image/png" href="../images/ElectraHub.png" />
     <link rel="stylesheet" href="../css/home.css" />
-    <script src="../javaScript/home.js" defer></script>
+    <link rel="stylesheet" href="../css/product.css" />
+    <link rel="stylesheet" href="../css/deals.css" />
+    <script src="../javaScript/common.js" defer></script>
+    <script src="../javaScript/deals.js" defer></script>
   </head>
 
   <body>
@@ -27,10 +30,10 @@
       </div>
 
       <div class="header-actions">
-        <a href="#" class="cart-icon">
+        <a href="cart.html" class="cart-icon" title="My cart">
           <img src="../images/cart.png" alt="Cart" />
         </a>
-        <button class="signin-btn">Sign In</button>
+        <button type="button" onclick="window.location.href='login.html'" class="signin-btn">Sign In</button>
       </div>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
@@ -40,11 +43,31 @@
       </button>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Deals Section -->
+    <main class="page-wrap">
+      <div class="deal-banner">
+        <div>
+          <h2>Flash <span>Deals</span></h2>
+          <p>Special prices on selected items. Reserve before they are gone.</p>
+        </div>
+      </div>
 
-    <!-- Featured  Section -->
+      <div class="toolbar">
+        <span class="result-count" id="resultCount"></span>
+        <label class="sort-box">
+          Sort by
+          <select id="sortSelect">
+            <option value="discount">Biggest saving</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </label>
+      </div>
 
-    <!-- Popular items Section -->
+      <div class="product-grid" id="productGrid"></div>
+    </main>
+
 
     <!-- Footer Section -->
     <footer class="footer">

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElectraHub-Admin</title>
+    <link rel="icon" type="image/png" href="../images/ElectraHub.png" />
+    <link rel="stylesheet" href="../css/home.css" />
+    <link rel="stylesheet" href="../css/product.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+    <link rel="stylesheet" href="../css/reservation.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <script src="../javaScript/common.js" defer></script>
+    <script src="../javaScript/admin.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Header Section -->
+    <header class="header">
+      <div class="logo">
+        <img src="../images/ElectraHub.png" alt="ElectraHub logo" />
+        <span>ElectraHub</span>
+      </div>
+
+      <div class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="product.html">Products</a></li>
+          <li><a href="deals.html">Deals</a></li>
+          <li><a href="reservation.html">Reservation</a></li>
+        </ul>
+      </div>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-icon" title="My cart">
+          <img src="../images/cart.png" alt="Cart" />
+        </a>
+        <button type="button" onclick="window.location.href='login.html'" class="signin-btn">Sign In</button>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- Admin Panel -->
+    <main class="page-wrap" id="adminBody" hidden>
+      <div class="page-head">
+        <h1>Admin Panel</h1>
+        <p>Manage categories, products and view customer reservations.</p>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-panel="categories">Categories</button>
+        <button type="button" class="admin-tab" data-panel="products">Products</button>
+        <button type="button" class="admin-tab" data-panel="reservations">Reservations</button>
+      </div>
+
+      <!-- ===== Categories ===== -->
+      <section class="admin-panel" id="panel-categories">
+        <div class="admin-card">
+          <h2 id="catFormTitle">Add Category</h2>
+          <form id="catForm" enctype="multipart/form-data">
+            <input type="hidden" name="category_id" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="catName">Category name *</label>
+                <input type="text" id="catName" name="name" required maxlength="100" />
+              </div>
+              <div class="field">
+                <label for="catImage" id="catImageLabel">Category image *</label>
+                <input type="file" id="catImage" name="image" accept="image/jpeg,image/png,image/webp" required />
+                <img class="preview" id="catPreview" alt="Preview" hidden />
+              </div>
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="btn" id="catSubmit">Add Category</button>
+              <button type="button" class="btn btn-cancel" id="catCancel" hidden>Cancel</button>
+            </div>
+            <div class="msg" id="catMsg" role="status"></div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2>All Categories</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Image</th><th>Name</th><th>Products</th><th>Actions</th></tr></thead>
+              <tbody id="catTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Products ===== -->
+      <section class="admin-panel" id="panel-products" hidden>
+        <div class="admin-card">
+          <h2 id="prodFormTitle">Add Product</h2>
+          <form id="prodForm" enctype="multipart/form-data">
+            <input type="hidden" name="product_id" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="prodName">Product name *</label>
+                <input type="text" id="prodName" name="name" required maxlength="150" />
+              </div>
+              <div class="field">
+                <label for="prodBrand">Brand</label>
+                <input type="text" id="prodBrand" name="brand" maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="prodCategory">Category *</label>
+                <select id="prodCategory" name="category_id" required>
+                  <option value="">Select category</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="prodStock">Stock quantity *</label>
+                <input type="number" id="prodStock" name="stock" min="0" step="1" required />
+              </div>
+              <div class="field">
+                <label for="prodPrice">Price (Rs.) *</label>
+                <input type="number" id="prodPrice" name="price" min="1" step="0.01" required />
+              </div>
+              <div class="field">
+                <label for="prodOldPrice">Old price (Rs.) - fill to show it as a deal</label>
+                <input type="number" id="prodOldPrice" name="old_price" min="1" step="0.01" />
+              </div>
+              <div class="field full">
+                <label for="prodDesc">Description</label>
+                <textarea id="prodDesc" name="description" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label for="prodImage" id="prodImageLabel">Product image *</label>
+                <input type="file" id="prodImage" name="image" accept="image/jpeg,image/png,image/webp" required />
+                <img class="preview" id="prodPreview" alt="Preview" hidden />
+              </div>
+              <div class="check-field">
+                <input type="checkbox" id="prodFeatured" name="is_featured" value="1" />
+                <label for="prodFeatured">Show in Popular Items on the home page</label>
+              </div>
+            </div>
+            <div class="form-buttons">
+              <button type="submit" class="btn" id="prodSubmit">Add Product</button>
+              <button type="button" class="btn btn-cancel" id="prodCancel" hidden>Cancel</button>
+            </div>
+            <div class="msg" id="prodMsg" role="status"></div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2>All Products</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Popular</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="prodTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Reservations (view only) ===== -->
+      <section class="admin-panel" id="panel-reservations" hidden>
+        <div class="admin-card">
+          <h2>Customer Reservations</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Ref No</th><th>Customer</th><th>Items</th><th>Valid until</th><th>Status</th></tr>
+              </thead>
+              <tbody id="resTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-col1">
+          <div class="footer-logo">
+            <img src="../images/ElectraHub2.png" alt="ElectraHub logo" />
+            <span>ElectraHub</span>
+          </div>
+          <p>
+            Your trusted destination for premium home appliances built to last.
+            we bring you quality you can rely on and a commitment to making
+            everyday life easier.
+          </p>
+        </div>
+
+        <div class="footer-col2">
+          <h4>QUICK LINKS</h4>
+          <ul>
+            <li><a href="home.html">Go Home</a></li>
+            <li><a href="product.html">All Products</a></li>
+            <li><a href="deals.html">Flash Deals</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col3">
+          <h4>CUSTOMER SERVICE</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Product Recalls</a></li>
+            <li><a href="#">Accessibility</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col4">
+          <h4>CONTACT US</h4>
+          <ul>
+            <li>Our street,Our Villege 12345</li>
+            <li>077 123 1234</li>
+            <li>example@email.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <hr />
+        <p>&copy; 2024 ElectraHub. All rights reserved.</p>
+        <ul class="policy">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

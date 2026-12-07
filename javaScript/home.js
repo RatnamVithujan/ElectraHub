@@ -1,32 +1,40 @@
-/* JavaScript for Home header */
+/* JavaScript for the Home page: categories + popular items (both from the database) */
 
-const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
-
-menuToggle.addEventListener("click", () => {
-  menuToggle.classList.toggle("active");
-  navMenu.classList.toggle("active");
-});
+const categoryGrid = document.getElementById("categoryGrid");
+const productGrid = document.getElementById("productGrid");
 
 async function loadCategories() {
-  const response = await fetch("../data/categories.json");
-  const categories = await response.json();
+  try {
+    const data = await EH.api("categories.php");
 
-  const grid = document.getElementById("categoryGrid");
+    categoryGrid.innerHTML = data.categories
+      .map(
+        (category) => `
+        <a class="category-card" href="product.html?category=${category.category_id}">
+          <div class="category-image-box">
+            <img src="${EH.esc(category.image_url)}" alt="${EH.esc(category.name)}"
+                 onerror="this.onerror=null;this.src=EH.PLACEHOLDER" />
+          </div>
+          <p class="category-name">${EH.esc(category.name)}</p>
+        </a>`
+      )
+      .join("");
+  } catch (err) {
+    categoryGrid.innerHTML = `<p class="load-msg">${EH.esc(err.message)}</p>`;
+  }
+}
 
-  categories.forEach((category) => {
-    const card = document.createElement("div");
-    card.classList.add("category-card");
+async function loadPopularItems() {
+  try {
+    const data = await EH.api("products.php?featured=1&limit=8");
 
-    card.innerHTML = `
-      <div class="category-image-box">
-        <img src="../images/data/category/${category.categoryID}.jpg" alt="${category.name}" />
-      </div>
-      <p class="category-name">${category.name}</p>
-    `;
-
-    grid.appendChild(card);
-  });
+    productGrid.innerHTML = data.products.length
+      ? data.products.map(EH.productCard).join("")
+      : `<p class="load-msg">No featured products yet.</p>`;
+  } catch (err) {
+    productGrid.innerHTML = `<p class="load-msg">${EH.esc(err.message)}</p>`;
+  }
 }
 
 loadCategories();
+loadPopularItems();
