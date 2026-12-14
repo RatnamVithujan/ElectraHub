@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -7,8 +8,7 @@
     <link rel="icon" type="image/png" href="../images/ElectraHub.png" />
     <link rel="stylesheet" href="../css/home.css" />
     <link rel="stylesheet" href="../css/product.css" />
-    <script src="../javaScript/common.js" defer></script>
-    <script src="../javaScript/product.js" defer></script>
+    <script src="../javaScript/home.js" defer></script>
   </head>
 
   <body>
@@ -29,10 +29,10 @@
       </div>
 
       <div class="header-actions">
-        <a href="cart.html" class="cart-icon" title="My cart">
+        <a href="#" class="cart-icon">
           <img src="../images/cart.png" alt="Cart" />
         </a>
-        <button type="button" onclick="window.location.href='login.html'" class="signin-btn">Sign In</button>
+        <button class="signin-btn">Sign In</button>
       </div>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
@@ -42,47 +42,19 @@
       </button>
     </header>
 
-    <!-- Products Section -->
-    <main class="page-wrap">
-      <div class="page-head">
-        <h1 id="pageTitle">All Products</h1>
-        <p>Browse our range and reserve your favourites for 2 days.</p>
-      </div>
+    <!-- Adding Categories -->
+     <h4>Categories</h4>
+     <ul class="Categories">
+      <li>All Categories</li>
+      <li>Electronics</li>
+      <li>Home Appliances</li>
+      <li>Smart Home</li>
+     </ul>
 
-      <div class="shop-layout">
-        <!-- Left sliding category menu -->
-        <aside class="sidebar" id="sidebar">
-          <div class="sidebar-head">
-            <h3>Categories</h3>
-            <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
-          </div>
-          <ul class="cat-list" id="catList"></ul>
-        </aside>
-        <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-        <section class="shop-main">
-          <!-- Toolbar: count on the left, sort list on the right -->
-          <div class="toolbar">
-            <button type="button" class="filter-btn" id="filterBtn">&#9776; Categories</button>
-            <span class="result-count" id="resultCount"></span>
+    <!-- Featured  Section -->
 
-            <label class="sort-box">
-              Sort by
-              <select id="sortSelect">
-                <option value="newest">Newest</option>
-                <option value="price_asc">Price: Low to High</option>
-                <option value="price_desc">Price: High to Low</option>
-                <option value="name_asc">Name: A to Z</option>
-                <option value="name_desc">Name: Z to A</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="product-grid" id="productGrid"></div>
-        </section>
-      </div>
-    </main>
-
+    <!-- Popular items Section -->
 
     <!-- Footer Section -->
     <footer class="footer">
@@ -140,3 +112,4 @@
     </footer>
   </body>
 </html>
+
