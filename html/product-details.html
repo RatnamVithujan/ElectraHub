@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElectraHub-Product Details</title>
+    <link rel="icon" type="image/png" href="../images/ElectraHub.png" />
+    <link rel="stylesheet" href="../css/home.css" />
+    <link rel="stylesheet" href="../css/product.css" />
+    <script src="../javaScript/common.js" defer></script>
+    <script src="../javaScript/product-details.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Header Section -->
+    <header class="header">
+      <div class="logo">
+        <img src="../images/ElectraHub.png" alt="ElectraHub logo" />
+        <span>ElectraHub</span>
+      </div>
+
+      <div class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="product.html">Products</a></li>
+          <li><a href="deals.html">Deals</a></li>
+          <li><a href="reservation.html">Reservation</a></li>
+        </ul>
+      </div>
+
+      <div class="header-actions">
+        <a href="cart.html" class="cart-icon" title="My cart">
+          <img src="../images/cart.png" alt="Cart" />
+        </a>
+        <button type="button" onclick="window.location.href='login.html'" class="signin-btn">Sign In</button>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- Product Details Section -->
+    <main class="page-wrap">
+      <div class="crumb" id="crumb"></div>
+
+      <div class="detail-box" id="detailBox">
+        <p class="load-msg">Loading product...</p>
+      </div>
+
+      <section class="related" id="relatedSection" hidden>
+        <h2>You may also like</h2>
+        <div class="product-grid" id="relatedGrid"></div>
+      </section>
+    </main>
+
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-col1">
+          <div class="footer-logo">
+            <img src="../images/ElectraHub2.png" alt="ElectraHub logo" />
+            <span>ElectraHub</span>
+          </div>
+          <p>
+            Your trusted destination for premium home appliances built to last.
+            we bring you quality you can rely on and a commitment to making
+            everyday life easier.
+          </p>
+        </div>
+
+        <div class="footer-col2">
+          <h4>QUICK LINKS</h4>
+          <ul>
+            <li><a href="home.html">Go Home</a></li>
+            <li><a href="product.html">All Products</a></li>
+            <li><a href="deals.html">Flash Deals</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col3">
+          <h4>CUSTOMER SERVICE</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Product Recalls</a></li>
+            <li><a href="#">Accessibility</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col4">
+          <h4>CONTACT US</h4>
+          <ul>
+            <li>Our street,Our Villege 12345</li>
+            <li>077 123 1234</li>
+            <li>example@email.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <hr />
+        <p>&copy; 2024 ElectraHub. All rights reserved.</p>
+        <ul class="policy">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
